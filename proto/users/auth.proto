@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package users.v1;
+import "google/protobuf/struct.proto";
+
+option go_package = "github.com/rdev-org/contracts/pb/users";
+
+// Authentication Service
+service Authentication {
+  // Login
+  rpc Login(LoginReq) returns (LoginRes);
+}
+
+message LoginReq {
+  google.protobuf.Struct context  = 1;
+  string                 username = 2;
+  string                 password = 3;
+}
+
+message LoginRes {
+  string token = 1;
+}
